@@ -9,6 +9,7 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src/renderer'),
     },
   },
+  base: './',
   build: {
     outDir: 'dist',
     emptyOutDir: true,
