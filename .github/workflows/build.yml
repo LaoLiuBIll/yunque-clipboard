@@ -16,13 +16,13 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run pack:win
+      - run: npm run build
+      - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: windows-builds
           path: |
             release/*.exe
-            release/*.portable.exe
 
   build-macos:
     runs-on: macos-latest
@@ -33,7 +33,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run pack:mac
+      - run: npm run build
+      - run: npx electron-builder --mac --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: macos-builds
