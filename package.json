@@ -1,0 +1,40 @@
+{
+  "name": "yunque-clipboard",
+  "version": "1.0.0",
+  "description": "云雀剪贴 — 轻盈极速，秒存秒调，轻快不占内存",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:main": "esbuild src/main/index.ts --bundle --platform=node --format=cjs --outfile=out/main/index.js --external:electron --external:sql.js",
+    "build:preload": "esbuild src/main/preload.ts --bundle --platform=node --format=cjs --outfile=out/preload/preload.js --external:electron",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer",
+    "pack:win": "npm run build && electron-builder --win",
+    "pack:mac": "npm run build && electron-builder --mac",
+    "pack:all": "npm run build && electron-builder --win --mac",
+    "preview": "vite preview"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.11.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^30.0.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.28.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}

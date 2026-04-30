@@ -1,0 +1,49 @@
+appId: com.yunque-clipboard.app
+productName: 云雀剪贴
+directories:
+  buildResources: build
+  output: release
+files:
+  - out
+  - dist
+  - node_modules/sql.js/**
+
+# ── Windows ──
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+portable:
+  artifactName: ${name}-${version}-win-${arch}-portable.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  shortcutName: 云雀剪贴
+
+# ── macOS ──
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  artifactName: ${name}-${version}-mac-${arch}.${ext}
+  category: public.app-category.utilities
+dmg:
+  artifactName: ${name}-${version}-mac-${arch}.${ext}
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+# ── 通用 ──
+asar: true
+asarUnpack:
+  - node_modules/sql.js/dist/**
